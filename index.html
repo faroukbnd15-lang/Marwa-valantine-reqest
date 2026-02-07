@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ValReqest - For Marwa</title>
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffdae0;
+            overflow: hidden;
+            text-align: center;
+            font-family: 'DynaPuff', cursive;
+        }
+        #container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 35px;
+            border-radius: 50px;
+            box-shadow: 0 15px 0px #f8bbd0, 0 20px 40px rgba(0,0,0,0.1);
+            border: 8px solid #fff;
+            width: 85%;
+            max-width: 400px;
+            position: relative;
+        }
+        h1 { color: #d63384; font-size: 24px; text-shadow: 2px 2px 0px #fff; }
+        .buttons { margin-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 15px; min-height: 150px; }
+        button {
+            padding: 15px 30px;
+            font-family: 'DynaPuff', cursive;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #yesBtn { background-color: #ff4d6d; color: white; font-size: 22px; }
+        #noBtn { background-color: #fff; color: #d63384; font-size: 16px; border: 2px solid #ffb6c1; }
+        .hidden { display: none; }
+        img { width: 180px; border-radius: 30px; margin-bottom: 15px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .heart { position: absolute; top: -10vh; pointer-events: none; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="question-page">
+            <img id="main-cat" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ4eXN6eHpsbmR6eHpsbmR6eHpsbmR6eHpsbmR6eHpsJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/cLS1cfxvGOPVpf9g3y/giphy.gif">
+            <h1>Will u b my Valentine marwa?</h1>
+            <p style="color:#d63384">mtl3bihach 3miya albsi nwdrk 👓</p>
+            <div class="buttons">
+                <button id="yesBtn">Yes!</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+        <div id="yay-page" class="hidden">
+            <img src="https://media3.giphy.com/media/Ov5NiLVXT8JEc/giphy.gif">
+            <h1>US? 😻</h1><h1>ayayay ch7l drti mn no? lsl ki drti yes (u cant run🙂)</h1>
+            <div style="cursor:pointer; font-size: 50px;" id="infoBtn">💌</div>
+            <p style="color:#d63384; font-size: 12px;">Clicki hna 👆</p>
+        </div>
+        <div id="info-page" class="hidden">
+            <h1>For Marwa 💌</h1>
+            <p style="color:#d63384; padding:10px; border:2px dashed #ffb6c1; border-radius:20px;">
+                u made it here hta wnty 3miya chwiya🤣<br>14 sa3a n5dm f site hada yk ejbk?
+            </p>
+            <button onclick="location.reload()" style="font-size:12px; margin-top:10px;">n3wdoha? ✨</button>
+        </div>
+    </div>
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const infoBtn = document.getElementById('infoBtn');
+        const questionPage = document.getElementById('question-page');
+        const yayPage = document.getElementById('yay-page');
+        const infoPage = document.getElementById('info-page');
+        const mainCat = document.getElementById('main-cat');
+        let yesFontSize = 22;
+        let clickCount = 0;
+        const sadCats = ["https://media0.giphy.com/media/M9C8PHLkh0hQxraaLG/giphy.gif", "https://media4.giphy.com/media/iXbnkZTxCo4t8l8mxK/giphy.gif"];
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['❤️','💖','✨','🌸'][Math.floor(Math.random()*4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+        noBtn.addEventListener('click', () => {
+            clickCount++;
+            mainCat.src = sadCats[clickCount % sadCats.length];
+            yesFontSize += 25;
+            yesBtn.style.fontSize = yesFontSize + 'px';
+            if(clickCount > 8) noBtn.style.visibility = 'hidden';
+        });
+        yesBtn.addEventListener('click', () => { questionPage.classList.add('hidden'); yayPage.classList.remove('hidden'); });
+        infoBtn.addEventListener('click', () => { yayPage.classList.add('hidden'); infoPage.classList.remove('hidden'); });
+    </script>
+</body>
+</html>
